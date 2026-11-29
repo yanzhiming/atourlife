@@ -324,10 +324,6 @@ a:focus-visible {
   opacity: 0.8;
 }
 
-.spotlight-layer .site-footer {
-  border-color: rgba(247, 244, 237, 0.25);
-}
-
 .spotlight-lens.is-expanded .brand,
 .spotlight-lens.is-expanded .brand span,
 .spotlight-lens.is-expanded .hero-title,
@@ -339,15 +335,10 @@ a:focus-visible {
   color: #ffffff;
 }
 
-.spotlight-lens.is-expanded .site-footer {
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
 /* ---------- 页脚 ---------- */
 .site-footer {
   flex-shrink: 0;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
 }
 
 .footer-inner {
