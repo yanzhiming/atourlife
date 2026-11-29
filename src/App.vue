@@ -36,6 +36,10 @@ let rafId = 0
 let snap = null
 let run = null
 let enabled = false
+let touchEnabled = false
+let touchStartX = 0
+let touchStartY = 0
+let touchTriggered = false
 
 function setSpot(x, y) {
   if (spotlightLens.value) {
@@ -250,25 +254,99 @@ function onMarkLeave() {
   if (spotlightActive.value && !rafId) rafId = requestAnimationFrame(tick)
 }
 
+function startTouchJourney() {
+  if (finalActive.value || markActive.value || snap || run) return
+
+  const rect = markRef.value?.getBoundingClientRect()
+  if (!rect) return
+
+  const centerX = rect.left + rect.width / 2
+  const expandedWidth = document.documentElement.clientWidth * 0.5
+  const futureRect = {
+    left: centerX - expandedWidth / 2,
+    right: centerX + expandedWidth / 2,
+    top: rect.top,
+    height: rect.height,
+    width: expandedWidth,
+  }
+
+  markActive.value = true
+  spotlightActive.value = true
+  ballSnapped.value = true
+  rippleActive.value = false
+
+  currentX = rect.left
+  currentY = rect.top + rect.height / 2
+  setSpot(currentX, currentY)
+
+  snap = {
+    fromX: currentX,
+    fromY: currentY,
+    toX: futureRect.left,
+    toY: currentY,
+    startTime: performance.now(),
+    duration: 500,
+    rect: futureRect,
+  }
+
+  if (!rafId) rafId = requestAnimationFrame(tick)
+}
+
+function handleTouchStart(event) {
+  const touch = event.touches[0]
+  if (!touch) return
+
+  touchStartX = touch.clientX
+  touchStartY = touch.clientY
+  touchTriggered = false
+}
+
+function handleTouchMove(event) {
+  if (touchTriggered || finalActive.value) return
+
+  const touch = event.touches[0]
+  if (!touch) return
+
+  const dy = touchStartY - touch.clientY
+  const dx = Math.abs(touch.clientX - touchStartX)
+
+  if (dy > 70 && dy > dx * 1.2 && touchStartY > window.innerHeight * 0.5) {
+    touchTriggered = true
+    startTouchJourney()
+  }
+}
+
 onMounted(() => {
   if (finalActive.value) {
     setSpot(window.innerWidth / 2, window.innerHeight / 2)
     return
   }
 
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!finePointer || reducedMotion) return
+  if (reducedMotion) return
 
-  enabled = true
-  window.addEventListener('pointermove', handleMove, { passive: true })
-  document.documentElement.addEventListener('pointerleave', handleLeave)
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  if (finePointer) {
+    enabled = true
+    window.addEventListener('pointermove', handleMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', handleLeave)
+    return
+  }
+
+  touchEnabled = true
+  window.addEventListener('touchstart', handleTouchStart, { passive: true })
+  window.addEventListener('touchmove', handleTouchMove, { passive: true })
 })
 
 onBeforeUnmount(() => {
-  if (!enabled) return
-  window.removeEventListener('pointermove', handleMove)
-  document.documentElement.removeEventListener('pointerleave', handleLeave)
+  if (enabled) {
+    window.removeEventListener('pointermove', handleMove)
+    document.documentElement.removeEventListener('pointerleave', handleLeave)
+  }
+  if (touchEnabled) {
+    window.removeEventListener('touchstart', handleTouchStart)
+    window.removeEventListener('touchmove', handleTouchMove)
+  }
   if (rafId) cancelAnimationFrame(rafId)
 })
 </script>

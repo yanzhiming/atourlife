@@ -406,13 +406,6 @@ a:focus-visible {
   }
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .spotlight-lens,
-  .spotlight-ripple {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
