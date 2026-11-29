@@ -11,6 +11,7 @@
   --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 
   --hero-size: clamp(2.6rem, 8.5vw, 6rem);
+  --grid-size: max(40px, calc(var(--hero-size) * 0.5));
   --spot-r: calc(var(--hero-size) * 0.58);
 
   --bs-body-bg: var(--paper);
@@ -28,7 +29,11 @@ body {
   margin: 0;
   overflow: hidden;
   background-color: var(--paper);
-  background-image: radial-gradient(1100px 560px at 88% -8%, rgba(60, 90, 65, 0.08), transparent 62%);
+  background-image:
+    radial-gradient(1100px 560px at 88% -8%, rgba(60, 90, 65, 0.08), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23c7c0b0' stroke-width='1' stroke-dasharray='4 8' stroke-opacity='0.6'/%3E%3C/svg%3E");
+  background-size: auto, var(--grid-size) var(--grid-size);
+  background-position: center, center center;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
