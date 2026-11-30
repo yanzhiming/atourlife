@@ -354,13 +354,13 @@ onBeforeUnmount(() => {
 <template>
   <div class="page">
     <nav class="site-nav">
-      <div class="container page-width">
+      <div class="page-width">
         <a class="brand" href="/">ATOUR<span>.LIFE</span></a>
       </div>
     </nav>
 
     <main class="hero">
-      <div class="container page-width hero-inner">
+      <div class="page-width hero-inner">
         <h1 class="hero-title">一场人生之旅</h1>
         <p class="hero-en">A Tour of Life.</p>
         <div
@@ -382,19 +382,16 @@ onBeforeUnmount(() => {
     </main>
 
     <footer class="site-footer">
-      <div class="container page-width footer-inner">
-        <div class="footer-meta">
-          <p class="footer-copy">© {{ year }} atour.life</p>
-          <a
-            class="footer-icp"
-            href="https://beian.miit.gov.cn/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            皖ICP备2023011518号-4
-          </a>
-        </div>
-        <p class="footer-motto">A Tour of Life.</p>
+      <div class="page-width footer-inner">
+        <p class="footer-copy">© {{ year }} atour.life</p>
+        <a
+          class="footer-icp"
+          href="https://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          皖ICP备2023011518号-4
+        </a>
       </div>
     </footer>
   </div>
@@ -414,13 +411,13 @@ onBeforeUnmount(() => {
     <div class="spotlight-layer">
       <div class="page">
         <nav class="site-nav">
-          <div class="container page-width">
+          <div class="page-width">
             <span class="brand">ATOUR<span>.LIFE</span></span>
           </div>
         </nav>
 
         <main class="hero">
-          <div class="container page-width hero-inner">
+          <div class="page-width hero-inner">
             <h1 class="hero-title">一场人生之旅</h1>
             <p class="hero-en">A Tour of Life.</p>
             <div class="hero-mark" :class="{ 'is-active': markActive, 'is-hidden': finalActive }">
@@ -435,12 +432,9 @@ onBeforeUnmount(() => {
         </main>
 
         <footer class="site-footer">
-          <div class="container page-width footer-inner">
-            <div class="footer-meta">
-              <p class="footer-copy">© {{ year }} atour.life</p>
-              <span class="footer-icp">皖ICP备2023011518号-4</span>
-            </div>
-            <p class="footer-motto">A Tour of Life.</p>
+          <div class="page-width footer-inner">
+            <p class="footer-copy">© {{ year }} atour.life</p>
+            <span class="footer-icp">皖ICP备2023011518号-4</span>
           </div>
         </footer>
       </div>
