@@ -1,40 +1,30 @@
-main:
+ref::
   push:
-    eo_deploy:
-      name: atour-life
-      runner:
-        cpus: 4
-      docker:
-        image: docker.cnb.cool/arsrna/dev-env/node22
-        volumes:
-          - /root/.npm:cow
-          - /workspace/node_modules:cow
-      git:
-        enable: true
-        submodules: false
+    github_sync:
+      imports:
+        - https://cnb.cool/FlatpakCN/config-vault/-/blob/main/github.yml
       stages:
-        - name: 安装项目依赖
-          script:
-            - npm i
+        - name: 同步到 GitHub
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/yanzhiming/atourlife.git
+            auth_type: https
+            username: ${GITHUB_USERNAME}
+            password: ${GITHUB_TOKEN}
+            force: true
+            push_tags: true
 
-        - name: 构建 Vite 项目
-          script:
-            - npm run build
-            - cp edgeone.json ./dist
-            - ls -l ./dist
-
-        - name: 部署到 EdgeOne Pages
-          imports:
-            - https://cnb.cool/FlatpakCN/EO-Token/-/blob/21db62e044e663ead92fd2d825648a38bbe9dd8e/Flatpak-Website.yml
-          image: tencentcom/deploy-eopages:latest
-          script:
-            - edgeone pages deploy ./dist -n atourlife -t $EO_SECRET
-          retry: 1
-          allowFailure: false
-
-      endStages:
-        - name: 清理冗余文件
-          script:
-            - rm -rf ./node_modules/.vite/*.tsbuildinfo
-
-      retry: 1
+  tag_push:
+    github_sync:
+      imports:
+        - https://cnb.cool/FlatpakCN/config-vault/-/blob/main/github.yml
+      stages:
+        - name: 同步标签到 GitHub
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/yanzhiming/atourlife.git
+            auth_type: https
+            username: ${GITHUB_USERNAME}
+            password: ${GITHUB_TOKEN}
+            force: true
+            push_tags: true
